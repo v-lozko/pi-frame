@@ -1,0 +1,26 @@
+# pi-frame configuration. Every key is optional; the values below are the defaults.
+# Installed on the Pi as ~/.config/pi-frame/config.toml by `make pi-setup`.
+# Validate with: pi-frame check-config
+
+[library]
+photo_dir = "~/frame/library"      # processed, display-ready photos
+inbox_dir = "~/frame/inbox"        # drop new photos here; they are processed and removed
+state_dir = "~/frame/state"        # shuffle history
+storage_cap_mb = 4096              # oldest photos are deleted when the library exceeds this
+import_interval_seconds = 10.0     # how often the inbox is checked
+
+[slideshow]
+slide_seconds = 30.0
+transition = "crossfade"           # "crossfade" or "none"
+transition_seconds = 1.5
+fps = 30                           # frame rate during transitions; lower it if fades stutter
+
+[screen]
+width = 1920
+height = 1080
+power = "vcgencmd"                 # "vcgencmd" (HDMI off in quiet hours) or "blank" (black screen)
+
+[quiet_hours]
+enabled = false
+start = "23:00"
+end = "07:00"

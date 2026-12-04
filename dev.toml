@@ -1,0 +1,16 @@
+# Local development config used by `make run` (paths are relative to this file).
+
+[library]
+photo_dir = ".dev/library"
+inbox_dir = ".dev/inbox"
+state_dir = ".dev/state"
+import_interval_seconds = 2.0
+
+[slideshow]
+slide_seconds = 6.0
+transition_seconds = 1.5
+
+[screen]
+width = 1280
+height = 720
+power = "blank"

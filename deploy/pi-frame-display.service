@@ -1,0 +1,19 @@
+[Unit]
+Description=pi-frame full-screen slideshow
+After=systemd-user-sessions.service network.target
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+SupplementaryGroups=video render input
+WorkingDirectory=/home/pi/pi-frame
+Environment=SDL_VIDEODRIVER=kmsdrm
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/pi/pi-frame/.venv/bin/pi-frame --config /home/pi/.config/pi-frame/config.toml display
+Restart=on-failure
+RestartSec=5
+Nice=-5
+
+[Install]
+WantedBy=multi-user.target
